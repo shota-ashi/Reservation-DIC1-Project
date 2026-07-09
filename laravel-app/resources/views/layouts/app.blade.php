@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="{{ app()->getLocale() }}" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="csrf-token" content="{{ csrf_token() }}" />
+  <title>@yield('title', __('brand'))</title>
+  <link rel="stylesheet" href="{{ asset('css/style.css') }}" />
+  {{-- Applique le thème AVANT le premier rendu pour éviter le "flash" --}}
+  <script>
+    document.documentElement.dataset.theme = localStorage.getItem('theme') || 'light';
+  </script>
+</head>
+<body>
+
+  {{-- ================= HEADER (logo | nav centrée | actions) ================= --}}
+  <header class="header">
+    <div class="container header__inner">
+      <a href="{{ route('home') }}" class="header__brand">{{ __('brand') }}</a>
+
+      <nav class="header__nav">
+        <a href="{{ route('rooms.search') }}">{{ __('nav.rooms') }}</a>
+        @auth
+          <a href="{{ route('bookings.index') }}">{{ __('nav.myBookings') }}</a>
+        @endauth
+      </nav>
+
+      <div class="header__actions">
+        {{-- Sélecteur de langue (session Laravel) --}}
+        <select id="lang-select" class="lang-select" aria-label="Language"
+                data-url="{{ route('lang.switch', ':locale') }}">
+          <option value="fr" @selected(app()->getLocale() === 'fr')>🇫🇷 FR</option>
+          <option value="en" @selected(app()->getLocale() === 'en')>🇬🇧 EN</option>
+        </select>
+
+        {{-- Toggle Dark / Light mode --}}
+        <button id="theme-toggle" class="btn btn--icon" aria-label="Changer de thème">
+          <span class="theme-icon theme-icon--light">☀️</span>
+          <span class="theme-icon theme-icon--dark">🌙</span>
+        </button>
+
+        @auth
+          @php $upcoming = auth()->user()->upcomingBookingsCount(); @endphp
+          <a href="{{ route('bookings.index') }}" class="notif-bell" title="Notifications">
+            🔔@if($upcoming > 0)<span class="notif-badge">{{ $upcoming }}</span>@endif
+          </a>
+          <span class="user-name">{{ __('nav.welcome') }} {{ auth()->user()->first_name }}</span>
+          <form method="POST" action="{{ route('logout') }}" class="inline-form">
+            @csrf
+            <button type="submit" class="btn btn--ghost">{{ __('nav.logout') }}</button>
+          </form>
+        @else
+          <a class="btn btn--ghost" href="{{ route('login', ['redirect' => request()->getRequestUri()]) }}">{{ __('nav.login') }}</a>
+          <a class="btn btn--primary" href="{{ route('register', ['redirect' => request()->getRequestUri()]) }}">{{ __('nav.register') }}</a>
+        @endauth
+      </div>
+    </div>
+  </header>
+
+  {{-- ================= FLASH MESSAGES ================= --}}
+  @if (session('success'))
+    <div class="container"><div class="flash flash--success">{{ session('success') }}</div></div>
+  @endif
+  @if ($errors->any())
+    <div class="container">
+      <div class="flash flash--error">
+        @foreach ($errors->all() as $error)
+          <p>{{ $error }}</p>
+        @endforeach
+      </div>
+    </div>
+  @endif
+
+  {{-- ================= CONTENU ================= --}}
+  @yield('content')
+
+  {{-- ================= FOOTER ================= --}}
+  <footer class="footer">
+    <div class="container">
+      <p>{{ __('footer.text') }}</p>
+    </div>
+  </footer>
+
+  <script src="{{ asset('js/app.js') }}"></script>
+  @stack('scripts')
+</body>
+</html>

@@ -7,6 +7,14 @@
       "runtimeArgs": ["-S", "localhost:3000", "-t", "public"],
       "port": 3000,
       "autoPort": false
+    },
+    {
+      "name": "laravel",
+      "runtimeExecutable": "C:\\xampp\\php\\php.exe",
+      "runtimeArgs": ["-S", "localhost:8000", "public/index.php"],
+      "cwd": "laravel-app",
+      "port": 8000,
+      "autoPort": false
     }
   ]
 }

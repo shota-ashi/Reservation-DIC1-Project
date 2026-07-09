@@ -7,16 +7,17 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Run the migrations.
+     * Table users : nom et prénom séparés + rôle (client | admin).
      */
     public function up(): void
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
-            $table->string('email')->unique();
-            $table->timestamp('email_verified_at')->nullable();
-            $table->string('password');
+            $table->string('last_name', 60);            // Nom
+            $table->string('first_name', 60);           // Prénom
+            $table->string('email', 190)->unique();
+            $table->string('password');                  // bcrypt (cast 'hashed')
+            $table->enum('role', ['client', 'admin'])->default('client');
             $table->rememberToken();
             $table->timestamps();
         });
