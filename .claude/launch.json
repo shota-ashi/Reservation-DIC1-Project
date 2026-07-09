@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "hotel-app",
+      "runtimeExecutable": "C:\\xampp\\php\\php.exe",
+      "runtimeArgs": ["-S", "localhost:3000", "-t", "public"],
+      "port": 3000,
+      "autoPort": false
+    }
+  ]
+}

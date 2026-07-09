@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hôtel Teranga — Détails de la chambre</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script>
+    document.documentElement.dataset.theme = localStorage.getItem('theme') || 'light';
+  </script>
+</head>
+<body>
+
+  <header id="app-header"></header>
+
+  <main class="container details">
+    <a href="reservation.html" class="page-back" data-back data-i18n="nav.back">← Retour</a>
+
+    <p id="details-status" class="rooms-status"></p>
+
+    <div id="details-content" class="details__layout" hidden>
+
+      <!-- ============ GALERIE / CAROUSEL ============ -->
+      <section class="carousel" aria-label="Photos de la chambre">
+        <img id="carousel-img" class="carousel__img" alt="" />
+        <button id="carousel-prev" class="carousel__btn carousel__btn--prev" aria-label="Photo précédente">‹</button>
+        <button id="carousel-next" class="carousel__btn carousel__btn--next" aria-label="Photo suivante">›</button>
+        <div id="carousel-dots" class="carousel__dots"></div>
+      </section>
+
+      <!-- ============ INFOS + RÉSERVATION ============ -->
+      <section class="details__info">
+        <div class="room-card__top">
+          <h1 id="room-name" class="details__title"></h1>
+          <span id="room-type" class="badge"></span>
+        </div>
+        <p id="room-meta" class="details__meta"></p>
+        <p id="room-desc" class="details__desc"></p>
+
+        <h2 data-i18n="details.amenities">Équipements</h2>
+        <ul id="room-amenities" class="amenities"></ul>
+
+        <!-- Encadré de réservation -->
+        <div class="booking-box">
+          <h2 data-i18n="details.bookingTitle">Réserver cette chambre</h2>
+          <p id="room-price" class="booking-box__price"></p>
+
+          <form id="booking-form" class="booking-box__form">
+            <div class="field">
+              <label for="b-checkin" data-i18n="filters.checkIn">Arrivée</label>
+              <input type="date" id="b-checkin" required />
+            </div>
+            <div class="field">
+              <label for="b-checkout" data-i18n="filters.checkOut">Départ</label>
+              <input type="date" id="b-checkout" required />
+            </div>
+            <div class="field">
+              <label for="b-guests" data-i18n="details.guests">Personnes</label>
+              <input type="number" id="b-guests" min="1" value="1" required />
+            </div>
+            <button type="submit" class="btn btn--ghost btn--block" data-i18n="details.checkAvailability">Vérifier la disponibilité</button>
+          </form>
+
+          <!-- Devis dynamique -->
+          <div id="quote-panel" class="quote" hidden>
+            <p id="quote-availability" class="quote__availability"></p>
+            <ul id="quote-breakdown" class="quote__breakdown"></ul>
+            <p class="quote__total">
+              <span data-i18n="quote.total">Prix total</span> :
+              <strong id="quote-total"></strong>
+            </p>
+            <button id="btn-book" class="btn btn--primary btn--block" data-i18n="quote.confirm">Confirmer la réservation</button>
+          </div>
+
+          <!-- Confirmation -->
+          <div id="booking-success" class="quote quote--success" hidden>
+            <p data-i18n="booking.success">🎉 Réservation confirmée !</p>
+            <a href="mes-reservations.html" class="btn btn--ghost btn--block" data-i18n="booking.seeMine">Voir mes réservations</a>
+          </div>
+
+          <p id="booking-error" class="form-error" role="alert"></p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p data-i18n="footer.text">© 2026 Hôtel Teranga — Projet DIC1 Technologie Web</p>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/details.js"></script>
+</body>
+</html>

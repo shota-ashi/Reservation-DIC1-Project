@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hôtel Teranga — Connexion</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script>
+    document.documentElement.dataset.theme = localStorage.getItem('theme') || 'light';
+  </script>
+</head>
+<body>
+
+  <header id="app-header"></header>
+
+  <main class="container auth-page">
+    <div class="auth-page__inner">
+      <a href="index.html" class="page-back" data-back data-i18n="nav.back">← Retour</a>
+      <form id="auth-form" class="auth-card" novalidate>
+      <h1 id="auth-title" data-i18n="auth.loginTitle">Connexion</h1>
+
+      <!-- Nom et prénom : uniquement en mode inscription -->
+      <div class="auth-card__names" id="fields-names" hidden>
+        <div class="field">
+          <label for="a-lastname" data-i18n="auth.lastName">Nom</label>
+          <input type="text" id="a-lastname" autocomplete="family-name" />
+        </div>
+        <div class="field">
+          <label for="a-firstname" data-i18n="auth.firstName">Prénom</label>
+          <input type="text" id="a-firstname" autocomplete="given-name" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="a-email" data-i18n="auth.email">Email</label>
+        <input type="email" id="a-email" autocomplete="email" required />
+      </div>
+      <div class="field">
+        <label for="a-password" data-i18n="auth.password">Mot de passe (8 caractères min.)</label>
+        <input type="password" id="a-password" autocomplete="current-password" required />
+      </div>
+
+      <p id="auth-error" class="form-error" role="alert"></p>
+
+      <button type="submit" class="btn btn--primary btn--block" id="auth-submit" data-i18n="auth.submitLogin">Se connecter</button>
+      <button type="button" class="btn btn--link" id="auth-switch" data-i18n="auth.noAccount">Pas de compte ? S'inscrire</button>
+      </form>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p data-i18n="footer.text">© 2026 Hôtel Teranga — Projet DIC1 Technologie Web</p>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hôtel Teranga — Accueil</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- Applique le thème AVANT le premier rendu pour éviter le "flash" -->
+  <script>
+    document.documentElement.dataset.theme = localStorage.getItem('theme') || 'light';
+  </script>
+</head>
+<body>
+
+  <!-- Header partagé, rendu par js/navbar.js -->
+  <header id="app-header"></header>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="container">
+      <h1 data-i18n="hero.title">Bienvenue à l'Hôtel Teranga</h1>
+      <p data-i18n="hero.subtitle">Confort, élégance et hospitalité sénégalaise au cœur de Dakar.</p>
+      <a href="reservation.html" class="btn btn--primary btn--lg" data-i18n="hero.cta">Réserver maintenant</a>
+    </div>
+  </section>
+
+  <!-- ================= GRILLE DES CHAMBRES DISPONIBLES ================= -->
+  <main class="container">
+    <h2 data-i18n="home.roomsTitle">Nos chambres disponibles</h2>
+    <p id="rooms-status" class="rooms-status" data-i18n="rooms.loading">Chargement des chambres...</p>
+    <div id="rooms-grid" class="rooms-grid"></div>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container">
+      <p data-i18n="footer.text">© 2026 Hôtel Teranga — Projet DIC1 Technologie Web</p>
+    </div>
+  </footer>
+
+  <!-- Scripts (l'ordre compte : api → navbar → i18n → modules → page) -->
+  <script src="js/api.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/rooms-ui.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
