@@ -22,16 +22,15 @@ cd laravel-app
 # 1. Dépendances PHP
 composer install
 
-# 2. Générer la clé applicative
+# 2. Configuration (le .env.example est déjà pré-configuré : MySQL + français)
+copy .env.example .env
 php artisan key:generate
 
-# 3. Créer la base de données et peupler les données
+# 3. Créer la base "hotel_teranga" dans MySQL (phpMyAdmin), puis :
 php artisan migrate --seed
 ```
 
-**Note** : Le fichier `.env` est pré-configuré (`.env.example` → `.env`) avec :
-- `APP_LOCALE=fr` (français)
-- `DB_CONNECTION=mysql` + `DB_DATABASE=hotel_teranga` (MySQL local, root, pas de pwd)
+Le `.env.example` fournit : `APP_LOCALE=fr`, `DB_DATABASE=hotel_teranga` (MySQL local, root, sans mot de passe).
 
 ### 3️⃣ Lancer le serveur (chaque fois)
 
@@ -41,20 +40,23 @@ php artisan serve
 # → Ouvrir http://localhost:8000
 ```
 
-**Sur cette machine (si `php` n'est pas reconnu)** :
+**Si `php` n'est pas reconnu** (fenêtre PowerShell ouverte avant l'installation) :
 ```powershell
-C:\xampp\php\php.exe artisan serve
+$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')
 ```
+ou utilisez le chemin complet : `C:\xampp\php\php.exe artisan serve`
 
 ---
 
-## ⚠️ Notes importantes
+## ⚠️ Note antivirus (spécifique à cette machine)
 
-**Avast Antivirus** : Après avoir ajouté l'exception Avast pour le dossier du projet (Menu ☰ → Paramètres → Général → Exceptions), restaurez le fichier supprimé :
+Avast supprime le fichier routeur `vendor/laravel/framework/.../server.php` (faux positif connu),
+ce qui casse `php artisan serve`. Si cela se reproduit : ajouter le dossier du projet aux
+exceptions Avast (Menu ☰ → Paramètres → Général → Exceptions), restaurer le fichier depuis
+la Quarantaine d'Avast (« Restaurer et ajouter une exception »), ou relancer :
 ```powershell
 composer reinstall laravel/framework
 ```
-Ensuite `php artisan serve` fonctionne normalement.
 
 ### Comptes de test prêts à l'emploi
 
@@ -88,7 +90,7 @@ laravel-app/
 │       └── PricingService.php    # prorata saisonnier
 ├── database/
 │   ├── migrations/               # users, rooms, seasons, bookings
-│   └── seeders/DatabaseSeeder.php # 6 chambres, 3 saisons, comptes test
+│   └── seeders/DatabaseSeeder.php # 12 chambres, 3 saisons, comptes test
 ├── resources/views/Blade/        # 7 vues : layout, home, reservation, rooms/show,
 │   │                             # auth/login, auth/register, bookings/index
 ├── routes/web.php                # 19 routes (pages + auth + API admin)
@@ -100,7 +102,8 @@ laravel-app/
 
 | Fonctionnalité | Détail |
 |---|---|
-| **Accueil** | Grille responsive de 6 chambres (images, type, capacité, prix/nuit) |
+| **Accueil** | Design « resort » : hero immersif, barre de réservation, galerie, 8 services, 12 chambres, avis clients |
+| **Contact** | Page dédiée : email/téléphone cliquables + formulaire (ouvre le client mail) |
 | **Recherche/filtres** | Dates (dispo), type, capacité, prix max → Eloquent queries |
 | **Détails chambre** | Carousel photos, équipements traduits, devis saisonnier en temps réel |
 | **Tarification** | Prorata par nuit × multiplicateur de saison (`PricingService`) — **recalcul côté serveur** |
@@ -118,7 +121,8 @@ laravel-app/
 | **Pages** | | | |
 | GET | `/` | Tous | Accueil (6 chambres) |
 | GET | `/reservation` | Tous | Recherche + filtres |
-| GET | `/chambres/{id}` | Tous | Détails + devis + carousel |
+| GET | `/chambres/{id}` | Tous | Détails + devis + carousel/lightbox |
+| GET | `/contact` | Tous | Page contact (infos + formulaire) |
 | **Auth** | | | |
 | GET/POST | `/connexion` | Invité | Login (sessions Laravel) |
 | GET/POST | `/inscription` | Invité | Register (nom + prénom séparés) |
