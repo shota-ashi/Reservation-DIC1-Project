@@ -181,6 +181,131 @@ class DatabaseSeeder extends Seeder
                     'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1200',
                 ],
             ],
+            /* ----- Chambres supplémentaires : Pointe Sarène ----- */
+            [
+                'hotel' => 'sarene', 'room_number' => '105', 'name' => 'Chambre Double Jardin Tropical', 'type' => 'double',
+                'capacity' => 2, 'base_price' => 45000,
+                'description' => 'Au rez-de-jardin, entourée de bougainvilliers, avec terrasse privative ombragée.',
+                'amenities' => 'wifi,clim,tv,balcon,petitdej',
+                'image_url' => 'https://images.unsplash.com/photo-1598928506311-c55ded91a20c?w=800',
+                'images' => [
+                    'https://images.unsplash.com/photo-1598928506311-c55ded91a20c?w=1200',
+                    'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=1200',
+                    'https://images.unsplash.com/photo-1540541338287-41700207dee6?w=1200',
+                ],
+            ],
+            [
+                'hotel' => 'sarene', 'room_number' => '305', 'name' => 'Suite Panorama', 'type' => 'suite',
+                'capacity' => 4, 'base_price' => 110000,
+                'description' => 'Au dernier étage, baies vitrées à 180° sur l\'Atlantique et terrasse avec bain de soleil.',
+                'amenities' => 'wifi,clim,tv,vuemer,salon,terrasse,minibar',
+                'image_url' => 'https://images.unsplash.com/photo-1591088398332-8a7791972843?w=800',
+                'images' => [
+                    'https://images.unsplash.com/photo-1591088398332-8a7791972843?w=1200',
+                    'https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=1200',
+                    'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1200',
+                ],
+            ],
+
+            /* ----- Chambres supplémentaires : Dakar ----- */
+            [
+                'hotel' => 'dakar', 'room_number' => '104', 'name' => 'Chambre Simple Confort', 'type' => 'simple',
+                'capacity' => 1, 'base_price' => 18000,
+                'description' => 'L\'essentiel du confort urbain à petit prix, au calme côté cour.',
+                'amenities' => 'wifi,clim,tv',
+                'image_url' => 'https://images.unsplash.com/photo-1507652313519-d4e9174996dd?w=800',
+                'images' => [
+                    'https://images.unsplash.com/photo-1507652313519-d4e9174996dd?w=1200',
+                    'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1200',
+                    'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1200',
+                ],
+            ],
+            [
+                'hotel' => 'dakar', 'room_number' => '201', 'name' => 'Chambre Double Corniche', 'type' => 'double',
+                'capacity' => 2, 'base_price' => 42000,
+                'description' => 'Vue dégagée sur la corniche ouest et les couchers de soleil sur l\'océan.',
+                'amenities' => 'wifi,clim,tv,vuemer,minibar',
+                'image_url' => 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=800',
+                'images' => [
+                    'https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=1200',
+                    'https://images.unsplash.com/photo-1590490360182-c33d57733427?w=1200',
+                    'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1200',
+                ],
+            ],
+            [
+                'hotel' => 'dakar', 'room_number' => '202', 'name' => 'Chambre Double Affaires', 'type' => 'double',
+                'capacity' => 2, 'base_price' => 38000,
+                'description' => 'Grand bureau, fauteuil ergonomique et wifi renforcé : votre bureau loin du bureau.',
+                'amenities' => 'wifi,clim,tv,bureau,coffre',
+                'image_url' => 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800',
+                'images' => [
+                    'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1200',
+                    'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1200',
+                    'https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?w=1200',
+                ],
+            ],
+            [
+                'hotel' => 'dakar', 'room_number' => '301', 'name' => 'Suite Executive', 'type' => 'suite',
+                'capacity' => 3, 'base_price' => 80000,
+                'description' => 'Salon de réception, dressing et service pressing prioritaire au dernier étage.',
+                'amenities' => 'wifi,clim,tv,salon,minibar,coffre',
+                'image_url' => 'https://images.unsplash.com/photo-1601565415267-724db0e9fbdf?w=800',
+                'images' => [
+                    'https://images.unsplash.com/photo-1601565415267-724db0e9fbdf?w=1200',
+                    'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=1200',
+                    'https://images.unsplash.com/photo-1584132967334-10e028bd69f7?w=1200',
+                ],
+            ],
+
+            /* ----- Chambres supplémentaires : Saly ----- */
+            [
+                'hotel' => 'saly', 'room_number' => '101', 'name' => 'Chambre Simple Cocotiers', 'type' => 'simple',
+                'capacity' => 1, 'base_price' => 19000,
+                'description' => 'Bungalow simple au cœur de la cocoteraie, à 50 mètres de la plage.',
+                'amenities' => 'wifi,clim,tv',
+                'image_url' => 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800',
+                'images' => [
+                    'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1200',
+                    'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1200',
+                    'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=1200',
+                ],
+            ],
+            [
+                'hotel' => 'saly', 'room_number' => '201', 'name' => 'Chambre Double Lagune', 'type' => 'double',
+                'capacity' => 2, 'base_price' => 44000,
+                'description' => 'Terrasse sur la lagune, hamac privé et petit-déjeuner servi les pieds dans le sable.',
+                'amenities' => 'wifi,clim,tv,balcon,petitdej',
+                'image_url' => 'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800',
+                'images' => [
+                    'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1200',
+                    'https://images.unsplash.com/photo-1540541338287-41700207dee6?w=1200',
+                    'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1200',
+                ],
+            ],
+            [
+                'hotel' => 'saly', 'room_number' => '202', 'name' => 'Chambre Double Front de Mer', 'type' => 'double',
+                'capacity' => 3, 'base_price' => 52000,
+                'description' => 'Première ligne face à l\'océan : endormez-vous au son des vagues.',
+                'amenities' => 'wifi,clim,tv,vuemer,minibar',
+                'image_url' => 'https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=800',
+                'images' => [
+                    'https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=1200',
+                    'https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=1200',
+                    'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1200',
+                ],
+            ],
+            [
+                'hotel' => 'saly', 'room_number' => '301', 'name' => 'Suite Horizon', 'type' => 'suite',
+                'capacity' => 4, 'base_price' => 88000,
+                'description' => 'Suite d\'angle avec rooftop privé, douche extérieure et vue mer panoramique.',
+                'amenities' => 'wifi,clim,tv,vuemer,salon,terrasse',
+                'image_url' => 'https://images.unsplash.com/photo-1595576508898-0ad5c879a061?w=800',
+                'images' => [
+                    'https://images.unsplash.com/photo-1595576508898-0ad5c879a061?w=1200',
+                    'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=1200',
+                    'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200',
+                ],
+            ],
             [
                 'hotel' => 'saly', 'room_number' => '303', 'name' => 'Suite Océan', 'type' => 'suite',
                 'capacity' => 4, 'base_price' => 95000,

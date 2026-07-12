@@ -91,7 +91,7 @@ laravel-app/
 │       └── PricingService.php    # prorata saisonnier
 ├── database/
 │   ├── migrations/               # users, hotels, rooms, seasons, bookings
-│   └── seeders/DatabaseSeeder.php # 3 hôtels, 12 chambres, 3 saisons, comptes test
+│   └── seeders/DatabaseSeeder.php # 3 hôtels, 22 chambres, 3 saisons, comptes test
 ├── resources/views/Blade/        # 7 vues : layout, home, reservation, rooms/show,
 │   │                             # auth/login, auth/register, bookings/index
 ├── routes/web.php                # 19 routes (pages + auth + API admin)
@@ -104,7 +104,7 @@ laravel-app/
 | Fonctionnalité | Détail |
 |---|---|
 | **Multi-hôtels** | 3 établissements Teranga (Pointe Sarène, Dakar, Saly) ; chaque chambre appartient à un hôtel, filtre par hôtel dans la recherche |
-| **Accueil** | Design « resort » : hero immersif, barre de réservation, section hôtels, galerie, 8 services, 12 chambres, avis clients |
+| **Accueil** | Design « resort » : hero immersif, barre de réservation, section hôtels, galerie, 8 services, 22 chambres, avis clients |
 | **Contact** | Page dédiée : email/téléphone cliquables + formulaire (ouvre le client mail) |
 | **Recherche/filtres** | Dates (dispo), type, capacité, prix max → Eloquent queries |
 | **Détails chambre** | Carousel photos, équipements traduits, devis saisonnier en temps réel |
@@ -121,7 +121,7 @@ laravel-app/
 | Méthode | Route | Rôle | Action |
 |---|---|---|---|
 | **Pages** | | | |
-| GET | `/` | Tous | Accueil (6 chambres) |
+| GET | `/` | Tous | Accueil (hôtels + grille des chambres) |
 | GET | `/reservation` | Tous | Recherche + filtres |
 | GET | `/chambres/{id}` | Tous | Détails + devis + carousel/lightbox |
 | GET | `/contact` | Tous | Page contact (infos + formulaire) |
