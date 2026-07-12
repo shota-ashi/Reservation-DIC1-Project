@@ -14,7 +14,10 @@
 @endphp
 
 <article class="room-card">
-  <img class="room-card__img" src="{{ $room->image_url }}" alt="{{ $room->name }}" loading="lazy" />
+  {{-- L'image mène aux détails de la chambre, comme le bouton --}}
+  <a href="{{ $url }}" class="room-card__img-link" aria-label="{{ $room->name }}">
+    <img class="room-card__img" src="{{ $room->image_url }}" alt="{{ $room->name }}" loading="lazy" />
+  </a>
   <div class="room-card__body">
     <div class="room-card__top">
       <h3 class="room-card__title">{{ $room->name }}</h3>

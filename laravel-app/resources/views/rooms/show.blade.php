@@ -11,8 +11,9 @@
       {{-- ============ GALERIE / CAROUSEL ============ --}}
       <section class="carousel" aria-label="Photos"
                data-images='@json($room->images->pluck('url'))'>
-        <img id="carousel-img" class="carousel__img"
-             src="{{ $room->images->first()->url ?? $room->image_url }}" alt="{{ $room->name }}" />
+        <img id="carousel-img" class="carousel__img carousel__img--zoomable"
+             src="{{ $room->images->first()->url ?? $room->image_url }}" alt="{{ $room->name }}"
+             title="Cliquer pour agrandir" />
         <button type="button" id="carousel-prev" class="carousel__btn carousel__btn--prev" aria-label="Précédente">‹</button>
         <button type="button" id="carousel-next" class="carousel__btn carousel__btn--next" aria-label="Suivante">›</button>
         <div id="carousel-dots" class="carousel__dots"></div>

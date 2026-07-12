@@ -33,6 +33,7 @@ Route::get('/js/app.js', function () {
 Route::get('/', [RoomController::class, 'home'])->name('home');
 Route::get('/reservation', [RoomController::class, 'search'])->name('rooms.search');
 Route::get('/chambres/{room}', [RoomController::class, 'show'])->name('rooms.show');
+Route::view('/contact', 'contact')->name('contact');
 
 // Bascule de langue FR / EN (mémorisée en session)
 Route::get('/lang/{locale}', function (string $locale) {

@@ -2,114 +2,142 @@
 
 Projet DIC1 — Technologie Web.
 
-**Deux versions dans ce dépôt :**
-
-| Dossier | Stack | Statut |
-|---|---|---|
-| [`laravel-app/`](laravel-app/) | **Laravel 12** + Eloquent + Blade + MySQL | ✅ **Version principale (exigée par le cours)** |
-| `public/` + `database/` | PHP vanilla + JS + MySQL | Version précédente (conservée en référence) |
+**Version actuelle : Laravel 12** (le dossier `public/` + `database/` avec PHP vanilla est conservé à titre de référence uniquement).
 
 ---
 
-## 🚀 Version Laravel (laravel-app/)
+## 🚀 Installation et lancement
 
-### Installation
+### 1️⃣ Prérequis
 
-```bash
+- **MySQL/MariaDB** (XAMPP fourni) : démarrer via le panneau de contrôle XAMPP
+- **PHP 8.2+** (XAMPP) + **Composer** (installé via l'installateur Windows)
+- Le projet : `laravel-app/`
+
+### 2️⃣ Setup initial (une seule fois)
+
+```powershell
 cd laravel-app
 
 # 1. Dépendances PHP
 composer install
 
-# 2. Configuration
-cp .env.example .env
+# 2. Générer la clé applicative
 php artisan key:generate
-#    puis dans .env : DB_DATABASE=hotel_teranga, DB_USERNAME=root, DB_PASSWORD=
 
-# 3. Créer la base "hotel_teranga" dans MySQL (phpMyAdmin ou CLI), puis :
+# 3. Créer la base de données et peupler les données
 php artisan migrate --seed
-
-# 4. Lancer le serveur
-php artisan serve          # http://localhost:8000
 ```
 
-> 💻 **Sur cette machine (XAMPP sans PHP dans le PATH)** : remplacer
-> `php` par `C:\xampp\php\php.exe` et `composer` par
-> `C:\xampp\php\php.exe C:\xampp\php\composer.phar`.
+**Note** : Le fichier `.env` est pré-configuré (`.env.example` → `.env`) avec :
+- `APP_LOCALE=fr` (français)
+- `DB_CONNECTION=mysql` + `DB_DATABASE=hotel_teranga` (MySQL local, root, pas de pwd)
 
-> ⚠️ **Antivirus Avast** : Avast supprime les scripts « routeur » du serveur
-> de développement (`server.php` de Laravel — faux positif connu), ce qui
-> casse `php artisan serve` sur cette machine. **Solution** : ajouter le
-> dossier du projet aux exceptions Avast (Menu ☰ → Paramètres → Général →
-> Exceptions → Ajouter un dossier), puis restaurer le fichier supprimé :
-> `composer reinstall laravel/framework` (ré-extrait le paquet complet).
+### 3️⃣ Lancer le serveur (chaque fois)
 
-### Comptes de test
+```powershell
+cd laravel-app
+php artisan serve
+# → Ouvrir http://localhost:8000
+```
 
-| Rôle   | Email            | Mot de passe |
-|--------|------------------|--------------|
-| Admin  | admin@hotel.sn   | `Admin@123`  |
-| Client | client@test.sn   | `Client@123` |
+**Sur cette machine (si `php` n'est pas reconnu)** :
+```powershell
+C:\xampp\php\php.exe artisan serve
+```
 
-### Architecture Laravel
+---
+
+## ⚠️ Notes importantes
+
+**Avast Antivirus** : Après avoir ajouté l'exception Avast pour le dossier du projet (Menu ☰ → Paramètres → Général → Exceptions), restaurez le fichier supprimé :
+```powershell
+composer reinstall laravel/framework
+```
+Ensuite `php artisan serve` fonctionne normalement.
+
+### Comptes de test prêts à l'emploi
+
+| Rôle   | Email            | Mot de passe | Accès |
+|--------|------------------|--------------|-------|
+| Admin  | admin@hotel.sn   | `Admin@123`  | Pages + API admin (`/api/admin/...`) |
+| Client | client@test.sn   | `Client@123` | Réservations, historique |
+
+**Créer un compte** : bouton « S'inscrire » sur la page de connexion (rôle client automatique).
+
+### Architecture
 
 ```
 laravel-app/
 ├── app/
-│   ├── Models/               # Eloquent : User, Room, RoomImage, Season, Booking
-│   ├── Services/
-│   │   └── PricingService.php    # Prorata saisonnier (prix par nuit)
+│   ├── Models/
+│   │   ├── User.php              # nom/prénom séparés, rôle admin/client
+│   │   ├── Room.php              # type, prix, amenities, scopes dispo
+│   │   ├── RoomImage.php         # galerie carousel
+│   │   ├── Season.php            # tarification saisonnière
+│   │   └── Booking.php           # réservations, status
 │   ├── Http/Controllers/
-│   │   ├── RoomController.php    # accueil, recherche/filtres, détails+devis
-│   │   ├── BookingController.php # réserver (transaction + verrou), historique, annuler
-│   │   ├── AuthController.php    # sessions Laravel, Nom + Prénom séparés
-│   │   └── AdminController.php   # API JSON admin (chambres, saisons, résas)
-│   └── Http/Middleware/
-│       ├── SetLocale.php         # langue FR/EN en session
-│       └── EnsureAdmin.php       # garde du rôle admin
+│   │   ├── RoomController.php    # accueil, filtres, détails+devis
+│   │   ├── BookingController.php # réserver (tx+verrou), historique, annuler
+│   │   ├── AuthController.php    # sessions, login/register
+│   │   └── AdminController.php   # API JSON admin
+│   ├── Http/Middleware/
+│   │   ├── SetLocale.php         # FR/EN en session
+│   │   └── EnsureAdmin.php       # garde rôle
+│   └── Services/
+│       └── PricingService.php    # prorata saisonnier
 ├── database/
-│   ├── migrations/           # users, rooms, room_images, seasons_pricing, bookings
-│   └── seeders/DatabaseSeeder.php   # données de test (6 chambres, 3 saisons...)
-├── resources/views/          # Blade : layout, home, reservation, rooms/show,
-│   │                         #         auth/login, auth/register, bookings/index
-├── routes/web.php            # pages + auth + réservations + API admin
-├── lang/fr.json, en.json     # i18n Laravel (bascule via /lang/{locale})
-└── public/css, public/js     # design d'origine conservé (thème sombre, carousel...)
+│   ├── migrations/               # users, rooms, seasons, bookings
+│   └── seeders/DatabaseSeeder.php # 6 chambres, 3 saisons, comptes test
+├── resources/views/Blade/        # 7 vues : layout, home, reservation, rooms/show,
+│   │                             # auth/login, auth/register, bookings/index
+├── routes/web.php                # 19 routes (pages + auth + API admin)
+├── lang/                         # FR/EN translations
+└── public/                       # CSS (dark/light), JS (carousel, i18n, fade)
 ```
 
-### Fonctionnalités
+### Fonctionnalités principales
 
-- **Rôles** : visiteur (consultation), client (réserver / annuler), admin (API de gestion).
-- **Recherche** : dates de disponibilité, type, capacité, prix max — requêtes Eloquent.
-- **Prix saisonniers** : chaque nuit facturée selon sa saison (`seasons_pricing`),
-  total **toujours recalculé côté serveur** (`PricingService`).
-- **Réservation** : devis détaillé avant confirmation, transaction + `lockForUpdate`
-  contre les doubles réservations, redirection login → **retour automatique**
-  sur la chambre avec les dates conservées (`redirect()->intended`).
-- **UI** : mode sombre/clair persistant, FR/EN (sessions Laravel), carousel photos,
-  transitions de page, design responsive inchangé.
-- **Sécurité** : bcrypt (`cast hashed`), CSRF Blade (`@csrf`), validation serveur,
-  échappement Blade (anti-XSS), middleware de rôles, anti open-redirect.
+| Fonctionnalité | Détail |
+|---|---|
+| **Accueil** | Grille responsive de 6 chambres (images, type, capacité, prix/nuit) |
+| **Recherche/filtres** | Dates (dispo), type, capacité, prix max → Eloquent queries |
+| **Détails chambre** | Carousel photos, équipements traduits, devis saisonnier en temps réel |
+| **Tarification** | Prorata par nuit × multiplicateur de saison (`PricingService`) — **recalcul côté serveur** |
+| **Réservation** | Devis détaillé, transaction MySQL + verrou (`lockForUpdate`) → pas de double-réservation |
+| **Login** | Sessions Laravel, retour auto sur la chambre/dates après connexion (`intended`) |
+| **Historique** | « Mes réservations » : liste avec status, prix, bouton annulation (future seulement) |
+| **Thème** | Dark/Light mode persistant (`localStorage`) |
+| **Langue** | FR/EN via sessions Laravel + fichiers `lang/fr.json`, `lang/en.json` |
+| **Sécurité** | bcrypt (cast hashed), CSRF (`@csrf`), validation serveur, Blade escape (XSS), middleware rôles |
 
-### Routes principales
+### Routes (19 au total)
 
-| Méthode | Route | Accès | Description |
+| Méthode | Route | Rôle | Action |
 |---|---|---|---|
-| GET | `/` | Public | Accueil (grille des chambres) |
-| GET | `/reservation` | Public | Recherche + filtres |
-| GET | `/chambres/{id}` | Public | Détails + devis saisonnier |
-| GET/POST | `/connexion`, `/inscription` | Invité | Auth (Nom + Prénom séparés) |
-| POST | `/deconnexion` | Connecté | Déconnexion |
-| GET | `/mes-reservations` | Client | Historique |
-| POST | `/reservations` | Client | Réserver |
-| POST | `/reservations/{id}/annuler` | Client | Annuler |
-| GET | `/lang/{fr,en}` | Public | Changer de langue |
-| * | `/api/admin/...` | Admin | Chambres, saisons, toutes les résas (JSON) |
+| **Pages** | | | |
+| GET | `/` | Tous | Accueil (6 chambres) |
+| GET | `/reservation` | Tous | Recherche + filtres |
+| GET | `/chambres/{id}` | Tous | Détails + devis + carousel |
+| **Auth** | | | |
+| GET/POST | `/connexion` | Invité | Login (sessions Laravel) |
+| GET/POST | `/inscription` | Invité | Register (nom + prénom séparés) |
+| POST | `/deconnexion` | Connecté | Logout |
+| GET | `/lang/{locale}` | Tous | Bascule FR/EN |
+| **Réservations** | | | |
+| GET | `/mes-reservations` | Client | Historique (confirmée/annulée) |
+| POST | `/reservations` | Client | Créer réservation (tx + verrou) |
+| POST | `/reservations/{id}/annuler` | Client | Annuler (future seulement) |
+| **API Admin** | | | |
+| GET | `/api/admin/bookings` | Admin | Toutes les résas (JSON) |
+| POST/PUT/DELETE | `/api/admin/rooms` | Admin | CRUD chambres |
+| POST/GET/DELETE | `/api/admin/seasons` | Admin | Gestion tarification saisonnière |
 
 ---
 
-## 📦 Ancienne version (PHP vanilla)
+## 📋 Autres ressources
 
-Conservée en référence : front dans `public/`, API dans `public/api/`,
-schéma dans `database/schema.sql` (init : `C:\xampp\php\php.exe database\init_db.php`,
-serveur : `C:\xampp\php\php.exe -S localhost:3000 -t public`).
+- **Comptes de test** : voir tableau ci-dessus
+- **Base de données** : `hotel_teranga` (MySQL), créée + peuplée par `php artisan migrate --seed`
+- **Langue par défaut** : Français (`.env.example` pré-configuré)
+- **Design** : CSS d'origine conservé (dark/light mode, carousel, transitions fade)

@@ -11,9 +11,17 @@
     {
       "name": "laravel",
       "runtimeExecutable": "C:\\xampp\\php\\php.exe",
-      "runtimeArgs": ["-S", "localhost:8000", "public/index.php"],
+      "runtimeArgs": ["artisan", "serve", "--port=8000"],
       "cwd": "laravel-app",
       "port": 8000,
+      "autoPort": false
+    },
+    {
+      "name": "laravel-preview",
+      "runtimeExecutable": "C:\\xampp\\php\\php.exe",
+      "runtimeArgs": ["artisan", "serve", "--port=8010"],
+      "cwd": "laravel-app",
+      "port": 8010,
       "autoPort": false
     }
   ]

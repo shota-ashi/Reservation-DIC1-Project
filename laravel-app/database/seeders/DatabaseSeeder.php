@@ -107,6 +107,78 @@ class DatabaseSeeder extends Seeder
                     'https://images.unsplash.com/photo-1584132967334-10e028bd69f7?w=1200',
                 ],
             ],
+            [
+                'room_number' => '103', 'name' => 'Chambre Simple Zen', 'type' => 'simple',
+                'capacity' => 1, 'base_price' => 22000,
+                'description' => 'Ambiance épurée, literie premium et douche à l\'italienne pour un séjour ressourçant.',
+                'amenities' => 'wifi,clim,tv,bureau',
+                'image_url' => 'https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?w=800',
+                'images' => [
+                    'https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?w=1200',
+                    'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=1200',
+                    'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1200',
+                ],
+            ],
+            [
+                'room_number' => '104', 'name' => 'Chambre Simple Vue Piscine', 'type' => 'simple',
+                'capacity' => 2, 'base_price' => 28000,
+                'description' => 'Lit queen size et balcon donnant directement sur la piscine principale.',
+                'amenities' => 'wifi,clim,tv,balcon',
+                'image_url' => 'https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?w=800',
+                'images' => [
+                    'https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?w=1200',
+                    'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1200',
+                    'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1200',
+                ],
+            ],
+            [
+                'room_number' => '203', 'name' => 'Chambre Double Familiale', 'type' => 'double',
+                'capacity' => 4, 'base_price' => 60000,
+                'description' => 'Deux lits doubles et grand espace de rangement : idéale pour les familles avec enfants.',
+                'amenities' => 'wifi,clim,tv,coffre,petitdej',
+                'image_url' => 'https://images.unsplash.com/photo-1560185007-cde436f6a4d0?w=800',
+                'images' => [
+                    'https://images.unsplash.com/photo-1560185007-cde436f6a4d0?w=1200',
+                    'https://images.unsplash.com/photo-1560185127-6ed189bf02f4?w=1200',
+                    'https://images.unsplash.com/photo-1587985064135-0366536eab42?w=1200',
+                ],
+            ],
+            [
+                'room_number' => '204', 'name' => 'Chambre Double Prestige', 'type' => 'double',
+                'capacity' => 2, 'base_price' => 48000,
+                'description' => 'Décoration contemporaine, lit king size et vue apaisante sur les jardins de baobabs.',
+                'amenities' => 'wifi,clim,tv,minibar,balcon',
+                'image_url' => 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=800',
+                'images' => [
+                    'https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=1200',
+                    'https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=1200',
+                    'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1200',
+                ],
+            ],
+            [
+                'room_number' => '303', 'name' => 'Suite Océan', 'type' => 'suite',
+                'capacity' => 4, 'base_price' => 95000,
+                'description' => 'Suite d\'angle avec vue panoramique sur l\'Atlantique, double salon et baignoire balnéo.',
+                'amenities' => 'wifi,clim,tv,vuemer,salon,minibar,balneo',
+                'image_url' => 'https://images.unsplash.com/photo-1615874959474-d609969a20ed?w=800',
+                'images' => [
+                    'https://images.unsplash.com/photo-1615874959474-d609969a20ed?w=1200',
+                    'https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=1200',
+                    'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1200',
+                ],
+            ],
+            [
+                'room_number' => '304', 'name' => 'Suite Familiale Baobab', 'type' => 'suite',
+                'capacity' => 6, 'base_price' => 120000,
+                'description' => 'Deux chambres communicantes, terrasse privée et coin repas : parfaite pour les tribus.',
+                'amenities' => 'wifi,clim,tv,salon,terrasse,petitdej',
+                'image_url' => 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800',
+                'images' => [
+                    'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200',
+                    'https://images.unsplash.com/photo-1591088398332-8a7791972843?w=1200',
+                    'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200',
+                ],
+            ],
         ];
 
         foreach ($rooms as $data) {
