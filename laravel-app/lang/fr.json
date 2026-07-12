@@ -10,7 +10,7 @@
 
   "hero.title": "Hôtel Teranga",
   "hero.stars": "★★★★★",
-  "hero.location": "Pointe Sarène · Dakar, Sénégal",
+  "hero.location": "Pointe Sarène · Dakar · Saly — Sénégal",
   "hero.subtitle": "Confort, élégance et hospitalité sénégalaise face à l'océan Atlantique.",
   "hero.cta": "Réserver maintenant",
   "hero.badge.allin": "Tout inclus 24h",
@@ -22,7 +22,7 @@
 
   "home.intro.label": "Bienvenue",
   "home.intro.title": "Un paradis entre nature sauvage et plages dorées",
-  "home.intro.text": "Niché entre les baobabs centenaires et les eaux turquoise de la Petite Côte, l'Hôtel Teranga vous accueille toute l'année dans un cadre d'exception. Piscines à débordement, spa, cuisine locale raffinée : vivez la teranga, l'hospitalité sénégalaise authentique.",
+  "home.intro.text": "Du resort de Pointe Sarène niché entre les baobabs, à l'adresse urbaine du Plateau de Dakar, jusqu'à la plage animée de Saly : les hôtels Teranga vous accueillent toute l'année dans des cadres d'exception. Un seul compte, une seule réservation — trois façons de vivre la teranga, l'hospitalité sénégalaise authentique.",
   "home.info.checkin": "Arrivée dès 14h00",
   "home.info.checkout": "Départ avant 12h00",
   "home.info.phone": "+221 33 989 09 89",
@@ -54,7 +54,7 @@
   "subnav.reviews": "Avis",
 
   "home.gallery.label": "Galerie",
-  "home.gallery.title": "L'hôtel en images",
+  "home.gallery.title": "Nos hôtels en images",
 
   "home.services.label": "Nos services",
   "home.services.title": "Tout est pensé pour votre séjour",
@@ -88,7 +88,7 @@
   "review.2.origin": "Lyon, France",
 
   "footer.about": "Hôtel Teranga",
-  "footer.about.text": "Resort 5 étoiles au bord de l'océan Atlantique, à 1h de Dakar. La teranga sénégalaise dans un cadre d'exception.",
+  "footer.about.text": "Trois établissements au Sénégal : le resort de Pointe Sarène, l'adresse urbaine de Dakar et la plage de Saly. La teranga sénégalaise dans un cadre d'exception.",
   "footer.links": "Liens rapides",
   "footer.contact": "Contact",
 

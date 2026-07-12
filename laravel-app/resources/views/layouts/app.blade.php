@@ -84,7 +84,7 @@
   <footer class="footer">
     <div class="container footer__grid">
       <div>
-        <p class="footer__brand">{{ __('footer.about') }} <span class="footer__stars">★★★★★</span></p>
+        <p class="footer__brand">{{ __('footer.about') }}</p>
         <p class="footer__muted">{{ __('footer.about.text') }}</p>
       </div>
       <div>

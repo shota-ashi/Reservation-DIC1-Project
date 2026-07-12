@@ -8,7 +8,6 @@
            style="background-image: linear-gradient(rgba(8, 20, 30, 0.35), rgba(8, 20, 30, 0.65)),
                   url('https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=1900&q=80');">
     <div class="container hero__content">
-      <p class="hero__stars">{{ __('hero.stars') }}</p>
       <h1>{{ __('hero.title') }}</h1>
       <p class="hero__location">{{ __('hero.location') }}</p>
       <p class="hero__subtitle">{{ __('hero.subtitle') }}</p>
