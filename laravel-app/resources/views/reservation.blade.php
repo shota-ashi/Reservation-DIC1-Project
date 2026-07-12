@@ -12,6 +12,17 @@
     <h2 id="filters-title">{{ __('filters.title') }}</h2>
     <form method="GET" action="{{ route('rooms.search') }}" class="filters__form">
       <div class="field">
+        <label for="f-hotel">{{ __('filters.hotel') }}</label>
+        <select id="f-hotel" name="hotel">
+          <option value="">{{ __('filters.hotel.all') }}</option>
+          @foreach ($hotels as $hotel)
+            <option value="{{ $hotel->id }}" @selected(($filters['hotel'] ?? '') == $hotel->id)>
+              {{ $hotel->name }}
+            </option>
+          @endforeach
+        </select>
+      </div>
+      <div class="field">
         <label for="f-checkin">{{ __('filters.checkIn') }}</label>
         <input type="date" id="f-checkin" name="check_in"
                value="{{ $filters['check_in'] ?? '' }}" min="{{ now()->toDateString() }}" />

@@ -22,9 +22,10 @@
             <a class="booking-row__title" href="{{ route('rooms.show', $booking->room) }}">
               {{ $booking->room->name }}
             </a>
+            <p class="booking-row__hotel">{{ $booking->room->hotel->name }}</p>
             <p class="booking-row__dates">
-              📅 {{ $booking->check_in }} → {{ $booking->check_out }}
-              · 👥 {{ $booking->guests }} {{ __('bookings.guests') }}
+              @include('partials.icon', ['name' => 'calendar']) {{ $booking->check_in }} → {{ $booking->check_out }}
+              · @include('partials.icon', ['name' => 'users']) {{ $booking->guests }} {{ __('bookings.guests') }}
             </p>
             <p class="booking-row__price">{{ number_format($booking->total_price, 0, ',', ' ') }} FCFA</p>
           </div>

@@ -1,4 +1,4 @@
-# 🏨 Hôtel Teranga — Application de réservation
+# Hôtel Teranga — Application de réservation
 
 Projet DIC1 — Technologie Web.
 
@@ -6,15 +6,15 @@ Projet DIC1 — Technologie Web.
 
 ---
 
-## 🚀 Installation et lancement
+## Installation et lancement
 
-### 1️⃣ Prérequis
+### 1. Prérequis
 
 - **MySQL/MariaDB** (XAMPP fourni) : démarrer via le panneau de contrôle XAMPP
 - **PHP 8.2+** (XAMPP) + **Composer** (installé via l'installateur Windows)
 - Le projet : `laravel-app/`
 
-### 2️⃣ Setup initial (une seule fois)
+### 2. Setup initial (une seule fois)
 
 ```powershell
 cd laravel-app
@@ -32,7 +32,7 @@ php artisan migrate --seed
 
 Le `.env.example` fournit : `APP_LOCALE=fr`, `DB_DATABASE=hotel_teranga` (MySQL local, root, sans mot de passe).
 
-### 3️⃣ Lancer le serveur (chaque fois)
+### 3. Lancer le serveur (chaque fois)
 
 ```powershell
 cd laravel-app
@@ -48,7 +48,7 @@ ou utilisez le chemin complet : `C:\xampp\php\php.exe artisan serve`
 
 ---
 
-## ⚠️ Note antivirus (spécifique à cette machine)
+## Note antivirus (spécifique à cette machine)
 
 Avast supprime le fichier routeur `vendor/laravel/framework/.../server.php` (faux positif connu),
 ce qui casse `php artisan serve`. Si cela se reproduit : ajouter le dossier du projet aux
@@ -74,7 +74,8 @@ laravel-app/
 ├── app/
 │   ├── Models/
 │   │   ├── User.php              # nom/prénom séparés, rôle admin/client
-│   │   ├── Room.php              # type, prix, amenities, scopes dispo
+│   │   ├── Hotel.php             # établissements de la chaîne (multi-hôtels)
+│   │   ├── Room.php              # type, prix, amenities, scopes dispo, hotel_id
 │   │   ├── RoomImage.php         # galerie carousel
 │   │   ├── Season.php            # tarification saisonnière
 │   │   └── Booking.php           # réservations, status
@@ -89,8 +90,8 @@ laravel-app/
 │   └── Services/
 │       └── PricingService.php    # prorata saisonnier
 ├── database/
-│   ├── migrations/               # users, rooms, seasons, bookings
-│   └── seeders/DatabaseSeeder.php # 12 chambres, 3 saisons, comptes test
+│   ├── migrations/               # users, hotels, rooms, seasons, bookings
+│   └── seeders/DatabaseSeeder.php # 3 hôtels, 12 chambres, 3 saisons, comptes test
 ├── resources/views/Blade/        # 7 vues : layout, home, reservation, rooms/show,
 │   │                             # auth/login, auth/register, bookings/index
 ├── routes/web.php                # 19 routes (pages + auth + API admin)
@@ -102,7 +103,8 @@ laravel-app/
 
 | Fonctionnalité | Détail |
 |---|---|
-| **Accueil** | Design « resort » : hero immersif, barre de réservation, galerie, 8 services, 12 chambres, avis clients |
+| **Multi-hôtels** | 3 établissements Teranga (Pointe Sarène, Dakar, Saly) ; chaque chambre appartient à un hôtel, filtre par hôtel dans la recherche |
+| **Accueil** | Design « resort » : hero immersif, barre de réservation, section hôtels, galerie, 8 services, 12 chambres, avis clients |
 | **Contact** | Page dédiée : email/téléphone cliquables + formulaire (ouvre le client mail) |
 | **Recherche/filtres** | Dates (dispo), type, capacité, prix max → Eloquent queries |
 | **Détails chambre** | Carousel photos, équipements traduits, devis saisonnier en temps réel |
@@ -139,7 +141,7 @@ laravel-app/
 
 ---
 
-## 📋 Autres ressources
+## Autres ressources
 
 - **Comptes de test** : voir tableau ci-dessus
 - **Base de données** : `hotel_teranga` (MySQL), créée + peuplée par `php artisan migrate --seed`

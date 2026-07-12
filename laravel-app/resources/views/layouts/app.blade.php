@@ -39,8 +39,8 @@
 
         {{-- Toggle Dark / Light mode --}}
         <button id="theme-toggle" class="btn btn--icon" aria-label="Changer de thème">
-          <span class="theme-icon theme-icon--light">☀️</span>
-          <span class="theme-icon theme-icon--dark">🌙</span>
+          <span class="theme-icon theme-icon--light">@include('partials.icon', ['name' => 'sun'])</span>
+          <span class="theme-icon theme-icon--dark">@include('partials.icon', ['name' => 'moon'])</span>
         </button>
 
         <span class="header__divider" aria-hidden="true"></span>
@@ -48,7 +48,7 @@
         @auth
           @php $upcoming = auth()->user()->upcomingBookingsCount(); @endphp
           <a href="{{ route('bookings.index') }}" class="notif-bell" title="Notifications">
-            🔔@if($upcoming > 0)<span class="notif-badge">{{ $upcoming }}</span>@endif
+            @include('partials.icon', ['name' => 'bell'])@if($upcoming > 0)<span class="notif-badge">{{ $upcoming }}</span>@endif
           </a>
           <span class="user-name">{{ __('nav.welcome') }} {{ auth()->user()->first_name }}</span>
           <form method="POST" action="{{ route('logout') }}" class="inline-form">
@@ -102,9 +102,9 @@
       <div>
         <p class="footer__heading">{{ __('footer.contact') }}</p>
         <ul class="footer__list">
-          <li>📞 {{ __('home.info.phone') }}</li>
-          <li>✉️ <a href="mailto:{{ __('home.info.email') }}">{{ __('home.info.email') }}</a></li>
-          <li>{{ __('hero.location') }}</li>
+          <li>@include('partials.icon', ['name' => 'phone']) {{ __('home.info.phone') }}</li>
+          <li>@include('partials.icon', ['name' => 'mail']) <a href="mailto:{{ __('home.info.email') }}">{{ __('home.info.email') }}</a></li>
+          <li>@include('partials.icon', ['name' => 'map-pin']) {{ __('hero.location') }}</li>
         </ul>
       </div>
     </div>

@@ -15,28 +15,28 @@
       {{-- ============ CARTES D'INFORMATION ============ --}}
       <div class="contact-cards">
         <a href="mailto:{{ __('home.info.email') }}" class="contact-card">
-          <span class="contact-card__icon">✉️</span>
+          <span class="contact-card__icon">@include('partials.icon', ['name' => 'mail', 'class' => 'icon--lg'])</span>
           <div>
             <h3>{{ __('contact.email.title') }}</h3>
             <p>{{ __('home.info.email') }}</p>
           </div>
         </a>
         <a href="tel:+221339890989" class="contact-card">
-          <span class="contact-card__icon">📞</span>
+          <span class="contact-card__icon">@include('partials.icon', ['name' => 'phone', 'class' => 'icon--lg'])</span>
           <div>
             <h3>{{ __('contact.phone.title') }}</h3>
             <p>{{ __('home.info.phone') }}</p>
           </div>
         </a>
         <div class="contact-card">
-          <span class="contact-card__icon">📍</span>
+          <span class="contact-card__icon">@include('partials.icon', ['name' => 'map-pin', 'class' => 'icon--lg'])</span>
           <div>
             <h3>{{ __('contact.address.title') }}</h3>
             <p>{{ __('hero.location') }}</p>
           </div>
         </div>
         <div class="contact-card">
-          <span class="contact-card__icon">🕑</span>
+          <span class="contact-card__icon">@include('partials.icon', ['name' => 'clock', 'class' => 'icon--lg'])</span>
           <div>
             <h3>{{ __('contact.hours.title') }}</h3>
             <p>{{ __('home.info.checkin') }}<br>{{ __('home.info.checkout') }}</p>

@@ -21,7 +21,7 @@ class BookingController extends Controller
         return view('bookings.index', [
             'bookings' => $request->user()
                 ->bookings()
-                ->with('room')
+                ->with('room.hotel')
                 ->orderByDesc('check_in')
                 ->get(),
         ]);

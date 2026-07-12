@@ -4,12 +4,13 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Room extends Model
 {
     protected $fillable = [
-        'room_number', 'name', 'type', 'capacity',
+        'hotel_id', 'room_number', 'name', 'type', 'capacity',
         'base_price', 'description', 'amenities', 'image_url', 'is_active',
     ];
 
@@ -19,6 +20,11 @@ class Room extends Model
             'base_price' => 'float',
             'is_active' => 'boolean',
         ];
+    }
+
+    public function hotel(): BelongsTo
+    {
+        return $this->belongsTo(Hotel::class);
     }
 
     public function images(): HasMany

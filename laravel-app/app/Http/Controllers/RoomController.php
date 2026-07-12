@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Hotel;
 use App\Models\Room;
 use App\Services\PricingService;
 use Illuminate\Http\Request;
@@ -10,22 +11,24 @@ use Illuminate\View\View;
 class RoomController extends Controller
 {
     /**
-     * Accueil : hero + grille des chambres (sans formulaire de recherche).
+     * Accueil : hero + hôtels de la chaîne + grille des chambres.
      */
     public function home(): View
     {
         return view('home', [
-            'rooms' => Room::active()->orderBy('base_price')->get(),
+            'hotels' => Hotel::active()->withCount('rooms')->get(),
+            'rooms' => Room::active()->with('hotel')->orderBy('base_price')->get(),
         ]);
     }
 
     /**
      * Page réservation : formulaire de recherche + résultats filtrés.
-     * Filtres : dates (disponibilité), type, capacité, prix max.
+     * Filtres : hôtel, dates (disponibilité), type, capacité, prix max.
      */
     public function search(Request $request): View
     {
         $filters = $request->validate([
+            'hotel' => ['nullable', 'integer', 'exists:hotels,id'],
             'check_in' => ['nullable', 'date_format:Y-m-d'],
             'check_out' => ['nullable', 'date_format:Y-m-d', 'after:check_in', 'required_with:check_in'],
             'type' => ['nullable', 'in:simple,double,suite'],
@@ -33,8 +36,11 @@ class RoomController extends Controller
             'max_price' => ['nullable', 'numeric', 'min:0'],
         ]);
 
-        $query = Room::active()->orderBy('base_price');
+        $query = Room::active()->with('hotel')->orderBy('base_price');
 
+        if (!empty($filters['hotel'])) {
+            $query->where('hotel_id', $filters['hotel']);
+        }
         if (!empty($filters['type'])) {
             $query->where('type', $filters['type']);
         }
@@ -52,6 +58,7 @@ class RoomController extends Controller
         return view('reservation', [
             'rooms' => $query->get(),
             'filters' => $filters,
+            'hotels' => Hotel::active()->orderBy('name')->get(),
         ]);
     }
 
@@ -78,7 +85,7 @@ class RoomController extends Controller
         }
 
         return view('rooms.show', [
-            'room' => $room->load('images'),
+            'room' => $room->load('images', 'hotel'),
             'quote' => $quote,
             'available' => $available,
             'dates' => $dates,

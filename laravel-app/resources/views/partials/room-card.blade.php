@@ -23,8 +23,11 @@
       <h3 class="room-card__title">{{ $room->name }}</h3>
       <span class="badge">{{ __('filters.type.' . $room->type) }}</span>
     </div>
+    @if ($room->relationLoaded('hotel') && $room->hotel)
+      <p class="room-card__hotel">@include('partials.icon', ['name' => 'map-pin']) {{ $room->hotel->name }}</p>
+    @endif
     <div class="room-card__meta">
-      <span>👥 {{ $room->capacity }} {{ __('rooms.capacity') }}</span>
+      <span>@include('partials.icon', ['name' => 'users']) {{ $room->capacity }} {{ __('rooms.capacity') }}</span>
       <span class="room-card__price">
         {{ number_format($room->base_price, 0, ',', ' ') }} FCFA
         <small>{{ __('rooms.perNight') }}</small>

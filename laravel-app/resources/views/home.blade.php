@@ -13,9 +13,9 @@
       <p class="hero__location">{{ __('hero.location') }}</p>
       <p class="hero__subtitle">{{ __('hero.subtitle') }}</p>
       <div class="hero__badges">
-        <span class="hero-badge">🍽️ {{ __('hero.badge.allin') }}</span>
-        <span class="hero-badge">🏖️ {{ __('hero.badge.beach') }}</span>
-        <span class="hero-badge">👨‍👩‍👧 {{ __('hero.badge.family') }}</span>
+        <span class="hero-badge">@include('partials.icon', ['name' => 'utensils']) {{ __('hero.badge.allin') }}</span>
+        <span class="hero-badge">@include('partials.icon', ['name' => 'umbrella']) {{ __('hero.badge.beach') }}</span>
+        <span class="hero-badge">@include('partials.icon', ['name' => 'users']) {{ __('hero.badge.family') }}</span>
       </div>
       <a href="{{ route('rooms.search') }}" class="btn btn--primary btn--lg">{{ __('hero.cta') }}</a>
     </div>
@@ -24,6 +24,15 @@
   {{-- ================= BARRE DE RÉSERVATION SEGMENTÉE (style RIU, chevauche le hero) ================= --}}
   <div class="container">
     <form class="booking-bar" method="GET" action="{{ route('rooms.search') }}">
+      <div class="booking-segment">
+        <label for="h-hotel">{{ __('filters.hotel') }}</label>
+        <select id="h-hotel" name="hotel" class="booking-segment__select">
+          <option value="">{{ __('filters.hotel.all') }}</option>
+          @foreach ($hotels as $hotel)
+            <option value="{{ $hotel->id }}">{{ $hotel->name }}</option>
+          @endforeach
+        </select>
+      </div>
       <div class="booking-segment">
         <label for="h-checkin">{{ __('filters.checkIn') }}</label>
         <input type="date" id="h-checkin" name="check_in" min="{{ now()->toDateString() }}" />
@@ -43,6 +52,7 @@
   {{-- ================= BARRE D'ANCRES (style RIU) ================= --}}
   <nav class="subnav">
     <div class="container subnav__inner">
+      <a href="#hotels">{{ __('subnav.hotels') }}</a>
       <a href="#infos">{{ __('subnav.info') }}</a>
       <a href="#galerie">{{ __('subnav.gallery') }}</a>
       <a href="#services">{{ __('subnav.services') }}</a>
@@ -50,6 +60,31 @@
       <a href="#avis">{{ __('subnav.reviews') }}</a>
     </div>
   </nav>
+
+  {{-- ================= NOS HÔTELS ================= --}}
+  <section class="container" id="hotels">
+    <p class="section-label">{{ __('home.hotels.label') }}</p>
+    <h2 class="section-title">{{ __('home.hotels.title') }}</h2>
+    <div class="hotels-grid">
+      @foreach ($hotels as $hotel)
+        <article class="hotel-card">
+          <a href="{{ route('rooms.search', ['hotel' => $hotel->id]) }}" class="hotel-card__img-link">
+            <img src="{{ $hotel->image_url }}" alt="{{ $hotel->name }}" loading="lazy" />
+          </a>
+          <div class="hotel-card__body">
+            <p class="hotel-card__stars">{{ $hotel->stars_label }}</p>
+            <h3>{{ $hotel->name }}</h3>
+            <p class="hotel-card__city">@include('partials.icon', ['name' => 'map-pin']) {{ $hotel->city }}</p>
+            <p class="hotel-card__desc">{{ $hotel->description }}</p>
+            <div class="hotel-card__footer">
+              <span class="hotel-card__count">@include('partials.icon', ['name' => 'building']) {{ $hotel->rooms_count }} {{ __('hotels.roomsCount') }}</span>
+              <a href="{{ route('rooms.search', ['hotel' => $hotel->id]) }}" class="btn btn--primary">{{ __('hotels.view') }}</a>
+            </div>
+          </div>
+        </article>
+      @endforeach
+    </div>
+  </section>
 
   {{-- ================= INTRO + INFOS PRATIQUES ================= --}}
   <section class="container intro" id="infos">
@@ -59,10 +94,10 @@
       <p class="intro__desc">{{ __('home.intro.text') }}</p>
     </div>
     <ul class="intro__facts">
-      <li>🕑 {{ __('home.info.checkin') }}</li>
-      <li>🕛 {{ __('home.info.checkout') }}</li>
-      <li>📞 {{ __('home.info.phone') }}</li>
-      <li>✉️ <a href="mailto:{{ __('home.info.email') }}">{{ __('home.info.email') }}</a></li>
+      <li>@include('partials.icon', ['name' => 'check-in']) {{ __('home.info.checkin') }}</li>
+      <li>@include('partials.icon', ['name' => 'clock']) {{ __('home.info.checkout') }}</li>
+      <li>@include('partials.icon', ['name' => 'phone']) {{ __('home.info.phone') }}</li>
+      <li>@include('partials.icon', ['name' => 'mail']) <a href="mailto:{{ __('home.info.email') }}">{{ __('home.info.email') }}</a></li>
     </ul>
   </section>
 
@@ -85,11 +120,11 @@
     <h2 class="section-title">{{ __('home.services.title') }}</h2>
     <div class="services-grid">
       @foreach ([
-        'pool' => '🏊', 'spa' => '💆', 'beach' => '🏖️', 'restaurant' => '🍽️',
-        'wifi' => '📶', 'shuttle' => '🚌', 'reception' => '🛎️', 'kids' => '🎨',
+        'pool' => 'droplets', 'spa' => 'sparkles', 'beach' => 'umbrella', 'restaurant' => 'utensils',
+        'wifi' => 'wifi', 'shuttle' => 'bus', 'reception' => 'key', 'kids' => 'palette',
       ] as $service => $icon)
         <div class="service-card">
-          <span class="service-card__icon">{{ $icon }}</span>
+          <span class="service-card__icon">@include('partials.icon', ['name' => $icon, 'class' => 'icon--lg'])</span>
           <h3>{{ __('service.' . $service) }}</h3>
           <p>{{ __('service.' . $service . '.desc') }}</p>
         </div>

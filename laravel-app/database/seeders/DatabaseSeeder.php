@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Booking;
+use App\Models\Hotel;
 use App\Models\Room;
 use App\Models\Season;
 use App\Models\User;
@@ -33,10 +34,35 @@ class DatabaseSeeder extends Seeder
             'role' => 'client',
         ]);
 
-        /* ---------- Chambres + galeries photos ---------- */
+        /* ---------- Hôtels de la chaîne Teranga ---------- */
+        $hotels = [
+            'sarene' => Hotel::create([
+                'name' => 'Hôtel Teranga Pointe Sarène',
+                'city' => 'Pointe Sarène, Petite Côte',
+                'stars' => 5,
+                'description' => 'Notre resort emblématique entre baobabs centenaires et océan Atlantique : piscines à débordement, spa et plage privée.',
+                'image_url' => 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=900',
+            ]),
+            'dakar' => Hotel::create([
+                'name' => 'Hôtel Teranga Dakar',
+                'city' => 'Dakar — Plateau',
+                'stars' => 4,
+                'description' => 'En plein cœur de la capitale, à deux pas de la corniche : idéal pour les séjours d\'affaires et les escapades urbaines.',
+                'image_url' => 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=900',
+            ]),
+            'saly' => Hotel::create([
+                'name' => 'Hôtel Teranga Saly',
+                'city' => 'Saly Portudal',
+                'stars' => 4,
+                'description' => 'Les pieds dans le sable sur la station balnéaire la plus animée du pays : farniente, sports nautiques et couchers de soleil.',
+                'image_url' => 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=900',
+            ]),
+        ];
+
+        /* ---------- Chambres + galeries photos (clé 'hotel' = établissement) ---------- */
         $rooms = [
             [
-                'room_number' => '101', 'name' => 'Chambre Simple Vue Jardin', 'type' => 'simple',
+                'hotel' => 'sarene', 'room_number' => '101', 'name' => 'Chambre Simple Vue Jardin', 'type' => 'simple',
                 'capacity' => 1, 'base_price' => 25000,
                 'description' => 'Chambre cosy avec lit simple, bureau et vue sur le jardin. Wifi et climatisation.',
                 'amenities' => 'wifi,clim,bureau,coffre',
@@ -48,7 +74,7 @@ class DatabaseSeeder extends Seeder
                 ],
             ],
             [
-                'room_number' => '102', 'name' => 'Chambre Simple Standard', 'type' => 'simple',
+                'hotel' => 'dakar', 'room_number' => '102', 'name' => 'Chambre Simple Standard', 'type' => 'simple',
                 'capacity' => 1, 'base_price' => 20000,
                 'description' => 'Chambre simple fonctionnelle, idéale pour les voyageurs d\'affaires.',
                 'amenities' => 'wifi,clim,tv',
@@ -60,7 +86,7 @@ class DatabaseSeeder extends Seeder
                 ],
             ],
             [
-                'room_number' => '201', 'name' => 'Chambre Double Confort', 'type' => 'double',
+                'hotel' => 'sarene', 'room_number' => '201', 'name' => 'Chambre Double Confort', 'type' => 'double',
                 'capacity' => 2, 'base_price' => 40000,
                 'description' => 'Lit double queen size, balcon privé, petit-déjeuner inclus.',
                 'amenities' => 'wifi,clim,tv,balcon,petitdej',
@@ -72,7 +98,7 @@ class DatabaseSeeder extends Seeder
                 ],
             ],
             [
-                'room_number' => '202', 'name' => 'Chambre Double Vue Mer', 'type' => 'double',
+                'hotel' => 'sarene', 'room_number' => '202', 'name' => 'Chambre Double Vue Mer', 'type' => 'double',
                 'capacity' => 3, 'base_price' => 55000,
                 'description' => 'Grande chambre double avec vue imprenable sur l\'océan et lit d\'appoint.',
                 'amenities' => 'wifi,clim,tv,vuemer,minibar',
@@ -84,7 +110,7 @@ class DatabaseSeeder extends Seeder
                 ],
             ],
             [
-                'room_number' => '301', 'name' => 'Suite Junior', 'type' => 'suite',
+                'hotel' => 'sarene', 'room_number' => '301', 'name' => 'Suite Junior', 'type' => 'suite',
                 'capacity' => 3, 'base_price' => 75000,
                 'description' => 'Suite avec salon séparé, minibar et baignoire balnéo.',
                 'amenities' => 'wifi,clim,tv,minibar,salon,balneo',
@@ -96,7 +122,7 @@ class DatabaseSeeder extends Seeder
                 ],
             ],
             [
-                'room_number' => '302', 'name' => 'Suite Présidentielle', 'type' => 'suite',
+                'hotel' => 'sarene', 'room_number' => '302', 'name' => 'Suite Présidentielle', 'type' => 'suite',
                 'capacity' => 5, 'base_price' => 150000,
                 'description' => 'Notre plus belle suite : 120m², terrasse panoramique, service majordome.',
                 'amenities' => 'wifi,clim,tv,minibar,salon,terrasse,majordome',
@@ -108,7 +134,7 @@ class DatabaseSeeder extends Seeder
                 ],
             ],
             [
-                'room_number' => '103', 'name' => 'Chambre Simple Zen', 'type' => 'simple',
+                'hotel' => 'dakar', 'room_number' => '103', 'name' => 'Chambre Simple Zen', 'type' => 'simple',
                 'capacity' => 1, 'base_price' => 22000,
                 'description' => 'Ambiance épurée, literie premium et douche à l\'italienne pour un séjour ressourçant.',
                 'amenities' => 'wifi,clim,tv,bureau',
@@ -120,7 +146,7 @@ class DatabaseSeeder extends Seeder
                 ],
             ],
             [
-                'room_number' => '104', 'name' => 'Chambre Simple Vue Piscine', 'type' => 'simple',
+                'hotel' => 'saly', 'room_number' => '104', 'name' => 'Chambre Simple Vue Piscine', 'type' => 'simple',
                 'capacity' => 2, 'base_price' => 28000,
                 'description' => 'Lit queen size et balcon donnant directement sur la piscine principale.',
                 'amenities' => 'wifi,clim,tv,balcon',
@@ -132,7 +158,7 @@ class DatabaseSeeder extends Seeder
                 ],
             ],
             [
-                'room_number' => '203', 'name' => 'Chambre Double Familiale', 'type' => 'double',
+                'hotel' => 'saly', 'room_number' => '203', 'name' => 'Chambre Double Familiale', 'type' => 'double',
                 'capacity' => 4, 'base_price' => 60000,
                 'description' => 'Deux lits doubles et grand espace de rangement : idéale pour les familles avec enfants.',
                 'amenities' => 'wifi,clim,tv,coffre,petitdej',
@@ -144,7 +170,7 @@ class DatabaseSeeder extends Seeder
                 ],
             ],
             [
-                'room_number' => '204', 'name' => 'Chambre Double Prestige', 'type' => 'double',
+                'hotel' => 'dakar', 'room_number' => '204', 'name' => 'Chambre Double Prestige', 'type' => 'double',
                 'capacity' => 2, 'base_price' => 48000,
                 'description' => 'Décoration contemporaine, lit king size et vue apaisante sur les jardins de baobabs.',
                 'amenities' => 'wifi,clim,tv,minibar,balcon',
@@ -156,7 +182,7 @@ class DatabaseSeeder extends Seeder
                 ],
             ],
             [
-                'room_number' => '303', 'name' => 'Suite Océan', 'type' => 'suite',
+                'hotel' => 'saly', 'room_number' => '303', 'name' => 'Suite Océan', 'type' => 'suite',
                 'capacity' => 4, 'base_price' => 95000,
                 'description' => 'Suite d\'angle avec vue panoramique sur l\'Atlantique, double salon et baignoire balnéo.',
                 'amenities' => 'wifi,clim,tv,vuemer,salon,minibar,balneo',
@@ -168,7 +194,7 @@ class DatabaseSeeder extends Seeder
                 ],
             ],
             [
-                'room_number' => '304', 'name' => 'Suite Familiale Baobab', 'type' => 'suite',
+                'hotel' => 'sarene', 'room_number' => '304', 'name' => 'Suite Familiale Baobab', 'type' => 'suite',
                 'capacity' => 6, 'base_price' => 120000,
                 'description' => 'Deux chambres communicantes, terrasse privée et coin repas : parfaite pour les tribus.',
                 'amenities' => 'wifi,clim,tv,salon,terrasse,petitdej',
@@ -183,7 +209,8 @@ class DatabaseSeeder extends Seeder
 
         foreach ($rooms as $data) {
             $images = $data['images'];
-            unset($data['images']);
+            $data['hotel_id'] = $hotels[$data['hotel']]->id;
+            unset($data['images'], $data['hotel']);
             $room = Room::create($data);
             foreach ($images as $position => $url) {
                 $room->images()->create(['url' => $url, 'position' => $position]);

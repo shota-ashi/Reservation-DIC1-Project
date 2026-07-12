@@ -1313,3 +1313,151 @@ a.contact-card:hover { border-color: var(--color-primary); transform: translateY
   font-size: 0.9rem;
   margin: 0;
 }
+
+/* ============================================================
+   ICONES SVG (remplacent les emojis)
+   ============================================================ */
+.icon {
+  width: 1.1em;
+  height: 1.1em;
+  vertical-align: -0.18em;
+  flex-shrink: 0;
+}
+
+.icon--lg { width: 1.9rem; height: 1.9rem; color: var(--color-primary); }
+.icon--gold { color: #f5c76b; }
+
+.intro__facts li,
+.contact-card,
+.booking-row__dates,
+.details__meta,
+.room-card__meta span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.hero-badge { display: inline-flex; align-items: center; gap: 0.45rem; }
+
+/* ============================================================
+   MULTI-HOTELS : cartes d'établissements + badges
+   ============================================================ */
+.hotels-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.2rem;
+}
+
+.hotel-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.hotel-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.18);
+}
+
+.hotel-card__img-link { display: block; overflow: hidden; }
+
+.hotel-card__img-link img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.hotel-card:hover .hotel-card__img-link img { transform: scale(1.06); }
+
+.hotel-card__body {
+  padding: 1.2rem 1.3rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  flex: 1;
+}
+
+.hotel-card__stars {
+  color: #f5c76b;
+  letter-spacing: 0.2em;
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+.hotel-card__body h3 { font-size: 1.15rem; margin: 0; }
+
+.hotel-card__city {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--color-text-muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.hotel-card__desc {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  margin: 0;
+  flex: 1;
+}
+
+.hotel-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-top: 0.6rem;
+}
+
+.hotel-card__count {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--color-text-muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+/* Nom de l'hôtel sur les cartes de chambres */
+.room-card__hotel {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--color-text-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin: -0.2rem 0 0.3rem;
+}
+
+/* Nom de l'hôtel dans "Mes réservations" */
+.booking-row__hotel {
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin: 0 0 0.2rem;
+}
+
+/* Select dans la barre de réservation segmentée */
+.booking-segment__select {
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  width: 100%;
+  padding: 0;
+  cursor: pointer;
+}
+
+.booking-segment__select option { color: initial; }

@@ -30,6 +30,7 @@ class AdminController extends Controller
     private function roomRules(): array
     {
         return [
+            'hotel_id' => ['required', 'integer', 'exists:hotels,id'],
             'room_number' => ['required', 'string', 'max:10'],
             'name' => ['required', 'string', 'max:100'],
             'type' => ['required', 'in:simple,double,suite'],

@@ -16,7 +16,9 @@ return new class extends Migration
     {
         Schema::create('rooms', function (Blueprint $table) {
             $table->id();
-            $table->string('room_number', 10)->unique();
+            $table->foreignId('hotel_id')->constrained()->cascadeOnDelete();
+            $table->string('room_number', 10);
+            $table->unique(['hotel_id', 'room_number']); // n° unique PAR hôtel
             $table->string('name', 100);
             $table->enum('type', ['simple', 'double', 'suite'])->index();
             $table->unsignedTinyInteger('capacity')->default(1)->index();

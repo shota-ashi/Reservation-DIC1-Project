@@ -25,7 +25,10 @@
           <h1 class="details__title">{{ $room->name }}</h1>
           <span class="badge">{{ __('filters.type.' . $room->type) }}</span>
         </div>
-        <p class="details__meta">👥 {{ $room->capacity }} {{ __('rooms.capacity') }} · N° {{ $room->room_number }}</p>
+        <p class="details__meta">
+          @include('partials.icon', ['name' => 'map-pin']) {{ $room->hotel->name }} — {{ $room->hotel->city }}
+        </p>
+        <p class="details__meta">@include('partials.icon', ['name' => 'users']) {{ $room->capacity }} {{ __('rooms.capacity') }} · N° {{ $room->room_number }}</p>
         <p class="details__desc">{{ $room->description }}</p>
 
         <h2>{{ __('details.amenities') }}</h2>
